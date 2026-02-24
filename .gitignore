@@ -5,8 +5,10 @@
 data/allowed_users.json
 data/scheduled_tasks.json
 data/cc_user_states.json
+data/gemini_user_states.json
 workspace/sessions/
 workspace/checkpoints.db*
+workspace/session_counters.json
 
 # Python
 __pycache__/

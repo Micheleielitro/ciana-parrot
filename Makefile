@@ -25,3 +25,7 @@ bridge-cc:
 	@claude auth status >/dev/null 2>&1 || { echo "Error: claude not authenticated. Run 'claude login'."; exit 1; }
 	@echo "Starting Claude Code bridge on port 9842..."
 	@exec python3 src/bridges/claude_code/server.py
+
+bridge-gemini:
+	@echo "Starting Gemini CLI bridge on port 9843..."
+	@python src/bridges/gemini/server.py

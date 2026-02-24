@@ -55,6 +55,14 @@ class ProviderConfig(BaseModel):
     max_tokens: Optional[int] = None
     base_url: Optional[str] = None
 
+    @field_validator("name", "model", mode="before")
+    @classmethod
+    def _fallback_if_empty(cls, v: Any, info) -> str:
+        if not v or not str(v).strip():
+            if info.field_name == "name": return "anthropic"
+            if info.field_name == "model": return "claude-sonnet-4-6"
+        return str(v)
+
     @field_validator("api_key", "base_url", mode="before")
     @classmethod
     def _empty_to_none(cls, v: Any) -> Optional[str]:
@@ -131,6 +139,23 @@ class ClaudeCodeConfig(BaseModel):
         return _empty_str_to_none(v)
 
 
+class GeminiConfig(BaseModel):
+    enabled: bool = False
+    bridge_url: Optional[str] = None
+    bridge_port: int = 9843
+    bridge_token: Optional[str] = None
+    projects_dir: str = "~/.gemini/projects"
+    approval_mode: Optional[str] = "yolo"
+    timeout: int = 0
+    gemini_path: str = "gemini"
+    state_file: str = "data/gemini_user_states.json"
+
+    @field_validator("bridge_url", "bridge_token", "approval_mode", mode="before")
+    @classmethod
+    def _empty_to_none(cls, v: Any) -> Optional[str]:
+        return _empty_str_to_none(v)
+
+
 class LoggingConfig(BaseModel):
     level: str = "INFO"
 
@@ -152,6 +177,7 @@ class AppConfig(BaseModel):
     skills: SkillsConfig = Field(default_factory=SkillsConfig)
     web: WebConfig = Field(default_factory=WebConfig)
     claude_code: ClaudeCodeConfig = Field(default_factory=ClaudeCodeConfig)
+    gemini_cli: GeminiConfig = Field(default_factory=GeminiConfig)
     logging: LoggingConfig = Field(default_factory=LoggingConfig)
 
 

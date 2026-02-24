@@ -5,9 +5,9 @@ agent:
   max_tool_iterations: 42
 
 provider:
-  name: "anthropic"              # anthropic | openai | openrouter | ollama | vllm | groq | google-genai
-  model: "claude-sonnet-4-6"
-  api_key: "${ANTHROPIC_API_KEY}"
+  name: "${LLM_PROVIDER}"
+  model: "${LLM_MODEL}"
+  api_key: "${LLM_API_KEY}"
   temperature: 0
   max_tokens: 8192
   # For OpenRouter/vLLM:
@@ -50,6 +50,16 @@ claude_code:
   permission_mode: "bypassPermissions"               # Auto-approve (non-interactive -p mode)
   timeout: 0                                         # 0 = no timeout (wait indefinitely)
   # claude_path: "claude"                           # Path to claude binary (local mode only)
+
+gemini_cli:
+  enabled: true
+  bridge_url: "http://host.docker.internal:9843"    # Host bridge for Gemini CLI execution
+  bridge_port: 9843                                  # Port the host bridge listens on
+  bridge_token: "${GEMINI_BRIDGE_TOKEN}"             # Auth token (must match server.py)
+  projects_dir: "/app/.gemini/projects"              # Mounted read-only from host ~/.gemini/projects
+  approval_mode: "yolo"                              # default | auto_edit | yolo | plan
+  timeout: 0                                         # 0 = no timeout (wait indefinitely)
+  gemini_path: "C:\\Users\\Intel\\AppData\\Roaming\\npm\\gemini.cmd"                              # Path to gemini binary on the host
 
 logging:
   level: "INFO"                  # DEBUG | INFO | WARNING | ERROR

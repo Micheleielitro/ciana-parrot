@@ -11,3 +11,4 @@ services:
       - ./skills:/app/skills
       - ./config.yaml:/app/config.yaml:ro
       - ~/.claude/projects:/app/.claude-projects:ro  # Claude Code sessions (read-only)
+      - ~/.gemini:/app/.gemini:ro                    # Gemini CLI folder (read-only)

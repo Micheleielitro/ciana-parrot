@@ -4,7 +4,8 @@ import asyncio
 import logging
 import signal
 
-from .bridges.claude_code import setup_bridge
+from .bridges.claude_code import setup_bridge as setup_claude_bridge
+from .bridges.gemini import setup_bridge as setup_gemini_bridge
 from .config import load_config
 from .agent import create_cianaparrot_agent
 from .router import MessageRouter
@@ -40,7 +41,9 @@ async def main() -> None:
         tg_config = config.channels.telegram
         tg = TelegramChannel(tg_config)
 
-        await setup_bridge(config, tg)
+        # Setup bridges
+        await setup_claude_bridge(config, tg)
+        await setup_gemini_bridge(config, tg)
 
         async def tg_callback(msg):
             return await router.handle_message(msg, tg_config)
